@@ -124,7 +124,6 @@
 
   <label for="fBank">은행 이름</label>
   <input id="fBank" type="text" maxlength="10" placeholder="타타오베이">
-  <div class="suffix">※ 끝에 "(가짜)" 자동 표시</div>
 
   <div class="actions">
     <button class="share" id="btnShare">💬 카톡으로 공유하기</button>
@@ -187,9 +186,7 @@
 
   <div class="msg" id="msg">
     🎣 <b>축하합니다! 낚이셨습니다!</b><br>
-    <small>현금화 불가 · 장난이에요 🎣</small><br>
     <button id="again">한 번 더 춤추기</button>
-    <div style="margin-top:10px;font-size:12px;color:#8f86d9">🤖 Claude가 만든 낚시 페이지</div>
     <div id="backWrap" hidden><button class="ghost" id="back" style="margin-top:8px">← 다시 만들기</button></div>
   </div>
 </div>
@@ -288,8 +285,8 @@
       const amt = v0.amount.toLocaleString("ko-KR");
       const text = "타타오베이에서 " + amt + "원이 입금되었어요 💰";
       if (navigator.share) {
-        try { await navigator.share({ title: text, text, url }); return; }   // 공유 시트 성공
-        catch (e) { if (e && e.name === "AbortError") return; }              // 사용자가 취소한 경우만 멈춤
+        try { await navigator.share({ url }); return; }        // 링크(카드)만 공유 — 별도 텍스트 안 보냄
+        catch (e) { if (e && e.name === "AbortError") return; }
       }
       // 공유가 막히거나(iframe 등) 지원 안 되면 링크 복사로 대체
       copyLink(url);
