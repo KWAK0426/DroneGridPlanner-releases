@@ -129,8 +129,10 @@
 
   <div class="actions">
     <button class="share" id="btnShare">💬 카톡으로 공유하기</button>
+    <button class="ghost" id="btnCopy">🔗 링크 복사</button>
     <button class="ghost" id="btnPreview">👀 미리보기</button>
   </div>
+  <div id="linkBox" hidden style="margin-top:12px;background:#2a2060;border-radius:10px;padding:10px 12px;font-size:12px;word-break:break-all;color:#c9c2ff"></div>
 </div>
 
 <!-- 받는 사람: 장난 -->
@@ -273,18 +275,25 @@
       const v = formValues();
       showPrank({ amount: v.amount, to: v.to || DEFAULTS.to, from: v.from || DEFAULTS.from, bank: v.bank }, true);
     };
+    async function copyLink(url) {
+      try { await navigator.clipboard.writeText(url); toast("링크 복사됨! 카톡 대화창에 붙여넣기 하세요"); }
+      catch (e) { /* 클립보드 막힘 → 링크 보여주기 */ }
+      const box = $("linkBox");
+      box.hidden = false;
+      box.textContent = "👇 길게 눌러 복사해서 카톡에 붙여넣기\n" + url;
+    }
+    $("btnCopy").onclick = () => copyLink(buildLink(formValues()));
     $("btnShare").onclick = async () => {
-      const url = buildLink(formValues());
       const v0 = formValues();
-      const amt = (v0.amount).toLocaleString("ko-KR");
+      const url = buildLink(v0);
+      const amt = v0.amount.toLocaleString("ko-KR");
       const text = "타타오베이에서 " + amt + "원이 입금되었어요 💰";
       if (navigator.share) {
-        // 모바일 공유 시트 → 카카오톡 선택
-        try { await navigator.share({ title: text, text, url }); } catch (e) { /* 사용자가 취소 */ }
-      } else {
-        try { await navigator.clipboard.writeText(url); toast("링크 복사됨! 카톡에 붙여넣기 하세요"); }
-        catch (e) { prompt("이 링크를 복사해서 카톡에 붙여넣기:", url); }
+        try { await navigator.share({ title: text, text, url }); return; }   // 공유 시트 성공
+        catch (e) { if (e && e.name === "AbortError") return; }              // 사용자가 취소한 경우만 멈춤
       }
+      // 공유가 막히거나(iframe 등) 지원 안 되면 링크 복사로 대체
+      copyLink(url);
     };
   }
 
