@@ -126,6 +126,7 @@
   <input id="fBank" type="text" maxlength="10" placeholder="타타오베이">
 
   <div class="actions">
+    <a id="openPages" hidden href="https://kwak0426.github.io/DroneGridPlanner-releases/prank/" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--accent);color:#fff;border-radius:20px;padding:14px;font-weight:800;font-size:17px;text-decoration:none">📲 공유 되는 페이지로 열기</a>
     <button class="share" id="btnShare">💬 카톡으로 공유하기</button>
     <button class="ghost" id="btnCopy">🔗 링크 복사</button>
     <button class="ghost" id="btnPreview">👀 미리보기</button>
@@ -193,6 +194,7 @@
 
 <script>
   // ---------- 기본값 ----------
+  const PAGES_URL = "https://kwak0426.github.io/DroneGridPlanner-releases/prank/";
   const DEFAULTS = { amount: 1000000000, to: "당신", from: "장난꾸러기", bank: "타타오베이" };
   const MAX_AMOUNT = 9999999999999;
 
@@ -252,7 +254,7 @@
     if (v.from) q.set("from", v.from);
     if (v.bank) q.set("bank", v.bank);
     q.set("v", "9");   // 카톡 미리보기 캐시 새로고침용
-    return location.origin + location.pathname + "?" + q.toString();
+    return PAGES_URL + "?" + q.toString();
   }
   function toast(t) {
     const el = document.createElement("div"); el.className = "toast"; el.textContent = t;
@@ -260,6 +262,12 @@
   }
   function showMaker() {
     $("prank").hidden = true; $("maker").hidden = false;
+    if (location.hostname !== "kwak0426.github.io") {
+      // claude.ai 등 다른 곳에서 열면 공유 창이 막힘 → 공유 되는 페이지로 안내
+      $("btnShare").hidden = true;
+      $("btnCopy").hidden = true;
+      $("openPages").hidden = false;
+    }
     $("banner").textContent = "⚠️ 장난 링크 · 실제 송금 아님";
     $("fAmount").addEventListener("input", e => {
       const n = e.target.value.replace(/[^0-9]/g, "");
