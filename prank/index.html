@@ -251,6 +251,7 @@
     if (v.to) q.set("to", v.to);
     if (v.from) q.set("from", v.from);
     if (v.bank) q.set("bank", v.bank);
+    q.set("v", "9");   // 카톡 미리보기 캐시 새로고침용
     return location.origin + location.pathname + "?" + q.toString();
   }
   function toast(t) {
