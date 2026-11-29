@@ -93,7 +93,7 @@
 </style>
 </head>
 <body>
-<div class="banner" id="banner">⚠️ 장난 페이지입니다 · 실제 송금/금융 서비스 아님 · 아무것도 입력하지 마세요</div>
+<div class="banner" id="banner">⚠️ 장난입니다 · 실제 송금 아님</div>
 
 <!-- 데스크톱: 차단 -->
 <div id="desktop" hidden>
@@ -105,7 +105,6 @@
 <!-- 보내는 사람: 만들기 -->
 <div id="maker" hidden>
   <h1>🎣 낚시 송금 만들기</h1>
-  <p class="sub">비워두면 기본값으로 갑니다. 그냥 바로 공유해도 OK.</p>
 
   <label for="fAmount">금액 (원)</label>
   <input id="fAmount" type="text" inputmode="numeric" placeholder="1,000,000,000">
@@ -125,7 +124,7 @@
 
   <label for="fBank">은행 이름</label>
   <input id="fBank" type="text" maxlength="10" placeholder="타타오베이">
-  <div class="suffix">※ 뒤에 항상 "(가짜)"가 붙습니다</div>
+  <div class="suffix">※ 끝에 "(가짜)" 자동 표시</div>
 
   <div class="actions">
     <button class="share" id="btnShare">💬 카톡으로 공유하기</button>
@@ -188,7 +187,7 @@
 
   <div class="msg" id="msg">
     🎣 <b>축하합니다! 낚이셨습니다!</b><br>
-    <small>이 수표는 현금화 불가 · 은행 가져가지 마세요</small><br>
+    <small>현금화 불가 · 장난이에요 🎣</small><br>
     <button id="again">한 번 더 춤추기</button>
     <div style="margin-top:10px;font-size:12px;color:#8f86d9">🤖 Claude가 만든 낚시 페이지</div>
     <div id="backWrap" hidden><button class="ghost" id="back" style="margin-top:8px">← 다시 만들기</button></div>
@@ -263,7 +262,7 @@
   }
   function showMaker() {
     $("prank").hidden = true; $("maker").hidden = false;
-    $("banner").textContent = "⚠️ 장난 링크 만들기 · 실제 송금 아님 · 받는 쪽에도 장난 표시가 뜹니다";
+    $("banner").textContent = "⚠️ 장난 링크 · 실제 송금 아님";
     $("fAmount").addEventListener("input", e => {
       const n = e.target.value.replace(/[^0-9]/g, "");
       e.target.value = n ? Number(n).toLocaleString("ko-KR") : "";
