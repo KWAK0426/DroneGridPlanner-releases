@@ -5,9 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>🎣 낚였습니다</title>
 <!-- 링크 미리보기(알림)부터 대놓고 수상하게: 진짜 송금으로 오인되지 않도록 -->
-<meta property="og:title" content="🎣🐟 [낚시] 수상한 송금이 도착했어요 (가짜임 ㅋㅋ)">
-<meta property="og:description" content="진짜 돈 아님 · 장난 페이지 · 개인정보 입력 없음 · 누르면 춤추는 아저씨가 나옵니다">
-<meta name="description" content="장난용 가짜 송금 페이지. 실제 금융 서비스와 무관합니다.">
+<meta property="og:title" content="타타오베이 · 입금 알림 💰">
+<meta property="og:description" content="송금이 도착했어요 · 눌러서 확인하기">
+<meta property="og:image" content="https://kwak0426.github.io/DroneGridPlanner-releases/prank/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="장난용 패러디 입금 페이지(타타오베이). 실제 금융 서비스와 무관합니다.">
 <style>
   :root { --bg:#1b1240; --fg:#fff; --accent:#ffde3b; --check:#f4f1e6; --ink:#2b2b2b; }
   * { box-sizing:border-box; }
@@ -120,7 +124,7 @@
   <input id="fFrom" type="text" maxlength="12" placeholder="장난꾸러기">
 
   <label for="fBank">은행 이름</label>
-  <input id="fBank" type="text" maxlength="10" placeholder="낚시은행">
+  <input id="fBank" type="text" maxlength="10" placeholder="타타오베이">
   <div class="suffix">※ 뒤에 항상 "(가짜)"가 붙습니다</div>
 
   <div class="actions">
@@ -170,7 +174,7 @@
 
     <div class="check-wrap" id="checkWrap">
       <div class="check">
-        <div class="row"><span class="bank" id="bank">🐟 낚시은행 (가짜)</span><span id="date"></span></div>
+        <div class="row"><span class="bank" id="bank">🐟 타타오베이 (가짜)</span><span id="date"></span></div>
         <div class="amt" id="amt"></div>
         <div class="kor" id="kor"></div>
         <div class="row" style="margin-top:8px"><span>받는 분: <b id="to"></b></span><span>No. 0000-🎣</span></div>
@@ -190,7 +194,7 @@
 
 <script>
   // ---------- 기본값 ----------
-  const DEFAULTS = { amount: 1000000000, to: "당신", from: "장난꾸러기", bank: "낚시은행" };
+  const DEFAULTS = { amount: 1000000000, to: "당신", from: "장난꾸러기", bank: "타타오베이" };
   const MAX_AMOUNT = 9999999999999;
 
   const $ = id => document.getElementById(id);
@@ -270,7 +274,9 @@
     };
     $("btnShare").onclick = async () => {
       const url = buildLink(formValues());
-      const text = "🎣 [낚시] 수상한 송금이 도착했어요 (가짜임 ㅋㅋ)";
+      const v0 = formValues();
+      const amt = (v0.amount).toLocaleString("ko-KR");
+      const text = "타타오베이에서 " + amt + "원이 입금되었어요 💰";
       if (navigator.share) {
         // 모바일 공유 시트 → 카카오톡 선택
         try { await navigator.share({ title: text, text, url }); } catch (e) { /* 사용자가 취소 */ }
